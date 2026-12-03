@@ -24,18 +24,10 @@ const { translations } = Astro.props;
   <HeroVisual labels={translations.hero.visual} />
 </section>
 
-<script type="module" src="/scripts/features/hero-motion.js?v=purpose-precision-20261204-mobile"></script>
+<script type="module" src="/scripts/features/hero-motion.js?v=purpose-precision-20261204-desktop-flow"></script>
 
 <style>
   @media(min-width:1024px) {
     .hero__title { font-size:clamp(3rem,4.6vw,4rem); }
-  }
-  @media(max-width:880px) {
-    .hero { min-height:0;justify-content:flex-start;padding-top:clamp(32px,6vw,48px);padding-bottom:20px;gap:12px; }
-    .hero__content > p { margin-top:24px; }
-    .hero__actions { margin-top:20px; }
-  }
-  @media(max-width:480px) {
-    .hero__title { font-size:clamp(1.75rem,8.5vw,2.25rem); }
   }
 </style>

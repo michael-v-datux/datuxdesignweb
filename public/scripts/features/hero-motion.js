@@ -24,8 +24,7 @@ function initHeroMotion() {
   }
   function resize(){
     w=scene.clientWidth;h=scene.clientHeight;if(!w||!h)return;
-    const compact=matchMedia('(max-width: 880px)').matches;
-    cx=w*.5;cy=h*(compact?.44:.46);r=Math.min(w*.34,compact?h*.39:250,250);coreRadius=core.offsetWidth/2;
+    cx=w*.5;cy=h*.46;r=Math.min(w*.34,250);coreRadius=core.offsetWidth/2;
     scene.style.setProperty('--art-field-r',`${r}px`);
     const rect=canvas.getBoundingClientRect();
     scene.style.setProperty('--art-caption-width',`${Math.max(120,Math.min(240,(window.innerWidth-rect.left-cx-14)*2))}px`);
