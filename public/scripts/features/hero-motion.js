@@ -112,7 +112,9 @@ function initHeroMotion() {
     scene.style.setProperty('--art-float-y',`${quiet?0:Math.sin(seconds*.68)*2.1*organic}px`);
     scene.style.setProperty('--art-turn',`${(-18+(quiet?0:Math.sin(seconds*.36)*4))*organic}deg`);
     scene.style.setProperty('--art-scale',String(1+breathing*.012*organic+hover*.025));
-    scene.style.setProperty('--art-color-angle',`${quiet?0:Math.sin(seconds*.27)*15*organic}deg`);
+    scene.style.setProperty('--art-color-angle',`${quiet?0:(Math.sin(seconds*.14)*28+Math.sin(seconds*.29)*8)*organic}deg`);
+    scene.style.setProperty('--art-flow-x',`${quiet?0:Math.sin(seconds*.19)*7*organic}px`);
+    scene.style.setProperty('--art-flow-y',`${quiet?0:Math.sin(seconds*.15)*6*organic}px`);
     const scanPhase=(idleClock%9500)/9500,scanActive=scanPhase>.22&&scanPhase<.62&&!quiet;
     const scanU=clamp(0,1,(scanPhase-.22)/.4),scanX=cx-r+scanU*r*2;
     scene.style.setProperty('--art-sheen',`${scanActive?-180+scanU*360:-180}px`);
