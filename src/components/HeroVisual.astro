@@ -3,7 +3,7 @@ const { labels } = Astro.props;
 ---
 
 <div
-  class="hero__visual hero-art max-[880px]:hidden"
+  class="hero__visual hero-art"
   data-state="purpose"
   role="group"
   aria-label={labels.label}
@@ -78,6 +78,16 @@ const { labels } = Astro.props;
   @media(min-width:881px) and (max-width:1023px) {
     .hero-art { --art-size:440px;right:110px; }
   }
-  @media(max-width:880px) { .hero-art { display:none; } }
+  @media(max-width:880px) {
+    .hero-art {
+      position:relative;display:block;flex:0 0 auto;
+      width:min(100%,360px);height:clamp(240px,70vw,280px);aspect-ratio:auto;
+      margin:8px auto 0;inset:auto;transform:none;
+    }
+    .hero-art__canvas { mask-image:radial-gradient(ellipse at 50% 44%,#000 46%,transparent 77%); }
+    .hero-art__core { top:44%;width:clamp(86px,27%,98px); }
+    .hero-art__caption { top:auto;bottom:2px; }
+    .hero-art__field { bottom:24px; }
+  }
   @media(prefers-reduced-motion:reduce) { .hero-art * { transition:none; } }
 </style>

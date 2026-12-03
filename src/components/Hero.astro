@@ -4,8 +4,6 @@ const { translations } = Astro.props;
 ---
 
 <section id="hello" class="hero w-full min-h-screen flex flex-col justify-center text-left py-24 px-6 md:px-10 lg:px-16">
-  <HeroVisual labels={translations.hero.visual} />
-
   <div class="hero__content w-full max-w-6xl mx-auto text-left">
     <h1 class="hero__title text-4xl md:text-5xl font-medium leading-tight">
       {translations.hero.titleLine1}<br />
@@ -23,12 +21,21 @@ const { translations } = Astro.props;
       <a href="https://www.linkedin.com/in/phil-good/" class="hero__profile-link" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </div>
   </div>
+  <HeroVisual labels={translations.hero.visual} />
 </section>
 
-<script type="module" src="/scripts/features/hero-motion.js?v=purpose-precision-20261203-flow"></script>
+<script type="module" src="/scripts/features/hero-motion.js?v=purpose-precision-20261204-mobile"></script>
 
 <style>
   @media(min-width:1024px) {
     .hero__title { font-size:clamp(3rem,4.6vw,4rem); }
+  }
+  @media(max-width:880px) {
+    .hero { min-height:0;justify-content:flex-start;padding-top:clamp(32px,6vw,48px);padding-bottom:20px;gap:12px; }
+    .hero__content > p { margin-top:24px; }
+    .hero__actions { margin-top:20px; }
+  }
+  @media(max-width:480px) {
+    .hero__title { font-size:clamp(1.75rem,8.5vw,2.25rem); }
   }
 </style>

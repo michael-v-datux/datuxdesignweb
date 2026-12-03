@@ -24,7 +24,8 @@ function initHeroMotion() {
   }
   function resize(){
     w=scene.clientWidth;h=scene.clientHeight;if(!w||!h)return;
-    cx=w*.5;cy=h*.46;r=Math.min(w*.34,250);coreRadius=core.offsetWidth/2;
+    const compact=matchMedia('(max-width: 880px)').matches;
+    cx=w*.5;cy=h*(compact?.44:.46);r=Math.min(w*.34,compact?h*.39:250,250);coreRadius=core.offsetWidth/2;
     scene.style.setProperty('--art-field-r',`${r}px`);
     const rect=canvas.getBoundingClientRect();
     scene.style.setProperty('--art-caption-width',`${Math.max(120,Math.min(240,(window.innerWidth-rect.left-cx-14)*2))}px`);
@@ -112,9 +113,10 @@ function initHeroMotion() {
     scene.style.setProperty('--art-float-y',`${quiet?0:Math.sin(seconds*.68)*2.1*organic}px`);
     scene.style.setProperty('--art-turn',`${(-18+(quiet?0:Math.sin(seconds*.36)*4))*organic}deg`);
     scene.style.setProperty('--art-scale',String(1+breathing*.012*organic+hover*.025));
-    scene.style.setProperty('--art-color-angle',`${quiet?0:(Math.sin(seconds*.14)*28+Math.sin(seconds*.29)*8)*organic}deg`);
-    scene.style.setProperty('--art-flow-x',`${quiet?0:Math.sin(seconds*.19)*7*organic}px`);
-    scene.style.setProperty('--art-flow-y',`${quiet?0:Math.sin(seconds*.15)*6*organic}px`);
+    const colorTravel=coreRadius/92.5;
+    scene.style.setProperty('--art-color-angle',`${quiet?0:(Math.sin(seconds*.22)*46+Math.sin(seconds*.39)*10)*organic}deg`);
+    scene.style.setProperty('--art-flow-x',`${quiet?0:Math.sin(seconds*.32)*14*colorTravel*organic}px`);
+    scene.style.setProperty('--art-flow-y',`${quiet?0:Math.sin(seconds*.27)*12*colorTravel*organic}px`);
     const scanPhase=(idleClock%9500)/9500,scanActive=scanPhase>.22&&scanPhase<.62&&!quiet;
     const scanU=clamp(0,1,(scanPhase-.22)/.4),scanX=cx-r+scanU*r*2;
     scene.style.setProperty('--art-sheen',`${scanActive?-180+scanU*360:-180}px`);
