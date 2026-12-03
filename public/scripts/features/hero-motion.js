@@ -7,12 +7,12 @@ function initHeroMotion() {
   const controller=new AbortController(), options={signal:controller.signal};
   const labels=root.dataset;
   const core=root.querySelector('.hero-art__core'),field=root.querySelector('.hero-art__field'),pause=root.querySelector('.hero-art__pause');
-  const label=root.querySelector('.hero-art__state'),description=root.querySelector('.hero-art__description');
+  const label=root.querySelector('.hero-art__state');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const mix=(a,b,t)=>a+(b-a)*t,clamp=(lo,hi,x)=>Math.max(lo,Math.min(hi,x));
   const smooth=x=>{x=clamp(0,1,x);return x*x*(3-2*x);};
   const anchors=[[-.65,-.61],[.66,-.42],[.46,.69]];
-  let w=0,h=0,cx=0,cy=0,r=0,dots=[],palette={};
+  let w=0,h=0,cx=0,cy=0,r=0,coreRadius=56,dots=[],palette={};
   let value=0,from=0,target=0,transitionAge=1500;
   let idleClock=0,effectClock=0,lastWall=0,lastDraw=0,raf=0,visible=false,paused=false;
   let hover=0,pointer={x:0,y:0,active:false},effects=[],selected=null;
@@ -24,7 +24,7 @@ function initHeroMotion() {
   }
   function resize(){
     w=scene.clientWidth;h=scene.clientHeight;if(!w||!h)return;
-    cx=w*.5;cy=h*.46;r=Math.min(w*.29,185);
+    cx=w*.5;cy=h*.46;r=Math.min(w*.34,250);coreRadius=core.offsetWidth/2;
     scene.style.setProperty('--art-field-r',`${r}px`);
     const rect=canvas.getBoundingClientRect();
     scene.style.setProperty('--art-caption-width',`${Math.max(120,Math.min(240,(window.innerWidth-rect.left-cx-14)*2))}px`);
@@ -73,7 +73,7 @@ function initHeroMotion() {
     const clock=idleClock*.001,organic=1-t;
     const sway=reduced.matches?0:Math.sin(clock*.6+index*2)*3*organic;
     const ex=cx+a[0]*r+sway,ey=cy+a[1]*r+(reduced.matches?0:Math.cos(clock*.55+index)*3*organic);
-    const angle=Math.atan2(ey-cy,ex-cx),start={x:cx+Math.cos(angle)*65,y:cy+Math.sin(angle)*65},end={x:ex,y:ey};
+    const angle=Math.atan2(ey-cy,ex-cx),start={x:cx+Math.cos(angle)*(coreRadius+9),y:cy+Math.sin(angle)*(coreRadius+9)},end={x:ex,y:ey};
     const c1={x:start.x-28,y:ey},c2={x:ex+26,y:ey};
     const mid=(start.x+ex)/2,orthogonal=[start,{x:mid,y:start.y},{x:mid,y:ey},end];
     const onPath=u=>{const a=bezier(start,c1,c2,end,u),b=along(orthogonal,u);return {x:mix(a.x,b.x,t),y:mix(a.y,b.y,t)};};
@@ -150,7 +150,7 @@ function initHeroMotion() {
       if(Math.hypot(nearest.x-pointer.x,nearest.y-pointer.y)>40)nearest=null;
     }
     positions.forEach((p,i)=>{
-      if(Math.hypot(p.x-cx,p.y-cy)<70)return;
+      if(Math.hypot(p.x-cx,p.y-cy)<coreRadius+14)return;
       const outer=Math.max(Math.abs(dots[i].gx),Math.abs(dots[i].gy));
       const scan=scanActive?Math.exp(-Math.pow((p.x-scanX)/16,2))*t:0;
       const sync=!quiet?(.5+.5*Math.sin(seconds*.64+i*.08))*.08*organic:0;
@@ -162,7 +162,7 @@ function initHeroMotion() {
     anchors.forEach((a,i)=>drawConnector(a,t,i));
     if(t>.05){
       ctx.strokeStyle=palette.lines;ctx.lineWidth=.8;ctx.globalAlpha=t*.6;
-      for(const size of [r*.9,65])for(const sx of [-1,1])for(const sy of [-1,1]){
+      for(const size of [r*.9,coreRadius+9])for(const sx of [-1,1])for(const sy of [-1,1]){
         const x=cx+sx*size,y=cy+sy*size;
         ctx.beginPath();ctx.moveTo(x-sx*9,y);ctx.lineTo(x,y);ctx.lineTo(x,y-sy*9);ctx.stroke();
       }ctx.globalAlpha=1;
@@ -209,7 +209,7 @@ function initHeroMotion() {
     from=value;target=next;transitionAge=0;effects=[];selected=null;
     scene.dataset.state=next?'precision':'purpose';core.setAttribute('aria-pressed',String(Boolean(next)));
     core.setAttribute('aria-label',next?labels.switchPurpose:labels.switchPrecision);
-    label.textContent=next?labels.precision:labels.purpose;description.textContent=next?labels.precisionDescription:labels.purposeDescription;
+    label.textContent=next?labels.precision:labels.purpose;
     if(reduced.matches){value=target;draw(0);}else run();
   }
   function updatePause(){
