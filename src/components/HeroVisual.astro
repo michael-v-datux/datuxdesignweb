@@ -74,6 +74,9 @@ const { labels } = Astro.props;
   .hero-art__description { font-size:12px;line-height:1.5;color:var(--art-muted);text-align:center; }
   .hero-art__pause { position:absolute;bottom:0;left:50%;transform:translateX(-50%);min-height:44px;padding:8px 12px;border:0;background:transparent;color:var(--art-muted);font-size:11px;line-height:1.4;z-index:3;pointer-events:auto;cursor:pointer;white-space:nowrap; }
   .hero-art__pause:disabled { opacity:.7;cursor:default; }
+  @media(min-width:881px) and (max-width:1100px) {
+    .hero-art { width:460px;right:-9%;top:calc(50% + 60px); }
+  }
   @media(max-width:880px) { .hero-art { display:none; } }
   @media(prefers-reduced-motion:reduce) { .hero-art * { transition:none; } }
 </style>
