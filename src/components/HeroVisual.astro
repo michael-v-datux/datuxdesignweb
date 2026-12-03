@@ -1,0 +1,79 @@
+---
+const { labels } = Astro.props;
+---
+
+<div
+  class="hero__visual hero-art max-[880px]:hidden"
+  data-state="purpose"
+  role="group"
+  aria-label={labels.label}
+  data-purpose={labels.purpose}
+  data-precision={labels.precision}
+  data-purpose-description={labels.purposeDescription}
+  data-precision-description={labels.precisionDescription}
+  data-switch-purpose={labels.switchToPurpose}
+  data-switch-precision={labels.switchToPrecision}
+  data-pause={labels.pause}
+  data-resume={labels.resume}
+  data-reduced={labels.reduced}
+>
+  <canvas class="hero-art__canvas" aria-hidden="true"></canvas>
+  <button class="hero-art__field" type="button" aria-label={labels.fieldLabel}></button>
+  <button class="hero-art__core" type="button" aria-label={labels.switchToPrecision} aria-pressed="false">
+    <span class="hero-art__halo" aria-hidden="true"></span>
+    <span class="hero-art__object" aria-hidden="true">
+      <span class="hero-art__petals"><span class="hero-art__petal hero-art__petal-a"></span><span class="hero-art__petal hero-art__petal-b"></span><span class="hero-art__petal hero-art__petal-c"></span></span>
+      <span class="hero-art__glow"></span><span class="hero-art__seams"></span><span class="hero-art__sheen"></span>
+    </span>
+  </button>
+  <div class="hero-art__caption" aria-live="polite" aria-atomic="true">
+    <span class="hero-art__state">{labels.purpose}</span><span class="hero-art__rule"></span><span class="hero-art__description">{labels.purposeDescription}</span>
+  </div>
+  <button class="hero-art__pause" type="button" aria-pressed="false">{labels.pause}</button>
+</div>
+
+<style>
+  .hero-art {
+    --art-paper:#fff;--art-ink:#292d35;--art-muted:#69717d;--art-dots:#a6afbd;
+    --art-lines:#8496ad;--art-rose:#c06c85;--art-blue:#789fc9;--art-yellow:#c6a84b;--art-panel:#eef3f8;
+    --art-float-x:0px;--art-float-y:0px;--art-turn:-18deg;--art-scale:1;--art-color-angle:0deg;--art-sheen:-180px;
+    z-index:2;pointer-events:none;color:var(--art-ink);
+  }
+  :global(.dark) .hero-art {
+    --art-paper:#171717;--art-ink:#eef0f4;--art-muted:#a8b1bf;--art-dots:#717d8f;
+    --art-lines:#8da2bf;--art-rose:#d993a9;--art-blue:#a0c1e6;--art-yellow:#e9cf87;--art-panel:#283545;
+  }
+  .hero-art__canvas { display:block;width:100%;height:100%;mask-image:linear-gradient(to right,transparent,#000 22%); }
+  .hero-art__field { position:absolute;inset:0 0 116px;width:100%;border:0;padding:0;background:transparent;pointer-events:none; }
+  .hero-art__field:focus-visible { outline:2px solid var(--art-blue);outline-offset:-12px; }
+  .hero-art__core { position:absolute;left:50%;top:46%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%);padding:0;border:0;background:transparent;border-radius:50%;touch-action:manipulation;z-index:2;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent; }
+  .hero-art__core:focus-visible { outline:2px solid var(--art-blue);outline-offset:14px; }
+  .hero-art__halo { position:absolute;inset:-25px;border-radius:50%;background:radial-gradient(circle,#a6c4df26,transparent 70%);transform:scale(var(--art-scale));transition:opacity 1.4s; }
+  .hero-art__object { position:absolute;inset:0;border-radius:48% 52% 43% 57% / 52% 43% 57% 48%;overflow:hidden;isolation:isolate;background:#d3d9cd;box-shadow:inset -5px -7px 18px #3d5d7126,inset 4px 5px 16px #ffffff77,0 13px 28px #6b819918;transform:translate(var(--art-float-x),var(--art-float-y)) rotate(var(--art-turn)) scale(var(--art-scale));transition:border-radius 1.45s cubic-bezier(.22,1,.36,1),box-shadow .8s; }
+  .hero-art__petals { position:absolute;inset:0;transform:rotate(var(--art-color-angle)); }
+  .hero-art__petal { position:absolute;inset:-18%;filter:blur(15px);border-radius:50%;transition:transform 1.45s cubic-bezier(.22,1,.36,1),filter 1.45s,border-radius 1.45s; }
+  .hero-art__petal-a { background:#e9ce6b;transform:translate(-30%,-26%) scale(.8); }
+  .hero-art__petal-b { background:#cd849c;transform:translate(31%,-18%) scale(.83); }
+  .hero-art__petal-c { background:#a1c4e6;transform:translate(6%,36%) scale(.85); }
+  .hero-art__glow { position:absolute;inset:0;background:radial-gradient(ellipse at 30% 16%,#ffffffa3,transparent 65%);z-index:3;pointer-events:none; }
+  .hero-art__seams { position:absolute;inset:0;opacity:0;z-index:4;background:linear-gradient(90deg,transparent 49.5%,#ffffff8c 49.5% 50.5%,transparent 50.5%),linear-gradient(0deg,transparent 49.5%,#ffffff8c 49.5% 50.5%,transparent 50.5%);transition:opacity .7s; }
+  .hero-art__sheen { position:absolute;inset:-30px;z-index:5;opacity:0;background:linear-gradient(90deg,transparent 40%,#ffffff40 50%,transparent 60%);transform:translateX(var(--art-sheen));pointer-events:none; }
+  [data-state="precision"] .hero-art__object { border-radius:21%;box-shadow:inset 0 0 0 1px #ffffff77,inset -3px -4px 12px #6888a133,0 13px 28px #6b819918; }
+  [data-state="precision"] .hero-art__petal { filter:blur(0);border-radius:0; }
+  [data-state="precision"] .hero-art__petal-a { transform:translate(-25%,-25%) scale(.5); }
+  [data-state="precision"] .hero-art__petal-b { transform:translate(25%,-25%) scale(.5); }
+  [data-state="precision"] .hero-art__petal-c { transform:translate(0%,25%) scale(.74,.5); }
+  [data-state="precision"] .hero-art__seams { opacity:.8; }
+  [data-state="precision"] .hero-art__halo { opacity:.2; }
+  [data-state="precision"] .hero-art__sheen { opacity:.8; }
+  .hero-art__core:hover .hero-art__object { box-shadow:inset -5px -7px 18px #3d5d7126,inset 4px 5px 16px #ffffff77,0 14px 34px #6b819938; }
+  .hero-art__caption { position:absolute;left:50%;top:calc(46% + var(--art-field-r,177px) + 18px);width:var(--art-caption-width,240px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none; }
+  .hero-art__state { font:400 11px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--art-rose); }
+  [data-state="precision"] .hero-art__state { color:var(--art-blue); }
+  .hero-art__rule { width:20px;height:1px;background:var(--art-lines);opacity:.5; }
+  .hero-art__description { font-size:12px;line-height:1.5;color:var(--art-muted);text-align:center; }
+  .hero-art__pause { position:absolute;bottom:0;left:50%;transform:translateX(-50%);min-height:44px;padding:8px 12px;border:0;background:transparent;color:var(--art-muted);font-size:11px;line-height:1.4;z-index:3;pointer-events:auto;cursor:pointer;white-space:nowrap; }
+  .hero-art__pause:disabled { opacity:.7;cursor:default; }
+  @media(max-width:880px) { .hero-art { display:none; } }
+  @media(prefers-reduced-motion:reduce) { .hero-art * { transition:none; } }
+</style>
