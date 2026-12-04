@@ -6,6 +6,12 @@ html[data-appearance='public'] {
   .theme-switch__option:hover { background:#e9e5ee;color:#333; }
   .theme-switch__option[aria-pressed='true'] { background:#333;color:#fff;box-shadow:0 1px 4px #0002; }
   .theme-switch__option:focus-visible { outline:2px solid #8070b8;outline-offset:3px; }
+  @media(min-width:640px) and (max-width:900px) {
+    .main-nav { gap:8px; }
+    .nav-link { font-size:14px;margin-right:0; }
+    .navbar-tools { gap:6px; }
+    .theme-switch__option { flex-basis:26px;width:26px;height:28px; }
+  }
   @media(max-width:639px) {
     .navbar-tools { gap:6px; }
     .theme-switch { padding:2px;gap:1px; }
