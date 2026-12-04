@@ -9,6 +9,7 @@ const { translations } = Astro.props;
       {translations.hero.titleLine1}<br />
       {translations.hero.titleLine2.before}
       <span class="text-pink-g italic font-medium">{translations.hero.titleLine2.purpose}</span>
+      {translations.hero.titleLine2.breakBeforePrecision && <br />}
       {translations.hero.titleLine2.and}
       <span class="text-sky-g italic font-medium">{translations.hero.titleLine2.precision}</span>
     </h1>
