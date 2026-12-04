@@ -31,9 +31,9 @@ export default {
     titleLine2: {
       before: "з",
       purpose: "чіткою метою",
-      and: "й",
+      and: "та",
       precision: "увагою до деталей",
-      breakBeforePrecision: true
+      breakAfterConjunction: true
     },
     subtitleLine1: "Вітаю, я Михайло Вигівський — UX/UI та продуктовий дизайнер.",
     subtitleLine2: "Допомагаю робити складні B2B-продукти зрозумілими та зручними.",

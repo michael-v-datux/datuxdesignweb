@@ -8,9 +8,8 @@ const { translations } = Astro.props;
     <h1 class="hero__title text-4xl md:text-5xl font-medium leading-tight">
       {translations.hero.titleLine1}<br />
       {translations.hero.titleLine2.before}
-      <span class="text-pink-g italic font-medium">{translations.hero.titleLine2.purpose}</span>
-      {translations.hero.titleLine2.breakBeforePrecision && <br />}
-      {translations.hero.titleLine2.and}
+      <span class="text-pink-g italic font-medium">{translations.hero.titleLine2.purpose}</span>{translations.hero.titleLine2.breakAfterConjunction ? '\u00a0' : ' '}{translations.hero.titleLine2.and}
+      {translations.hero.titleLine2.breakAfterConjunction && <br />}
       <span class="text-sky-g italic font-medium">{translations.hero.titleLine2.precision}</span>
     </h1>
     <p class="mt-12 text-sm md:text-base text-neutral-600 dark:text-neutral-400">
