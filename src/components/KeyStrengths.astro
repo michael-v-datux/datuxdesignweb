@@ -24,16 +24,11 @@ const { translations } = Astro.props;
           >
             <div class="flex-1">
               <h3 class="text-lg font-semibold mb-2">{item.title}</h3>
-              {item.title === "Simplifying Complex Interfaces" && (
-                <div class="ribbon-wrapper">
-                  <div class="ribbon-track">
+              {item.ribbon?.length > 0 && (
+                <div class="ribbon-wrapper" aria-hidden="true">
+                  <div class="ribbon-track" style={`--ribbon-duration: ${item.ribbonDuration ?? 10}s`}>
                     <div class="ribbon-content">
-                      <span>MOVE</span>
-                      <span>HIDE</span>
-                      <span>GROUP</span>
-                      <span>FOCUS</span>
-                      <span>COMBINE</span>
-                      <span>REDUCE</span>
+                      {item.ribbon.map(label => <span>{label}</span>)}
                     </div>
                   </div>
                 </div>

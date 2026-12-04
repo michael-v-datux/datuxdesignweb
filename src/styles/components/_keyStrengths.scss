@@ -88,7 +88,7 @@
 .ribbon-track {
 	display: flex;
 	width: fit-content;
-	animation: scroll-loop 10s linear infinite;
+	animation: scroll-loop var(--ribbon-duration, 10s) linear infinite;
 	will-change: transform;
 }
 
@@ -117,4 +117,8 @@
 	100% {
 		transform: translateX(-50%);
 	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-track { animation: none; }
 }

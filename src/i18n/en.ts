@@ -70,6 +70,8 @@ export default {
         title: "Simplifying Complex Interfaces",
         description: "Worked on CRMs, dashboards, and enterprise tools — always aiming to reduce cognitive load and increase usability through clear layout and content hierarchy, but not only.",
         style: "gradient-border",
+        ribbon: ["MOVE", "HIDE", "GROUP", "FOCUS", "COMBINE", "REDUCE"],
+        ribbonDuration: 10,
         size: "large",
         image: "/images/c-img-four.svg",
         customClass: "sci-img md:row-span-2 min-h-[320px] md:min-h-auto"

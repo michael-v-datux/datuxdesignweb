@@ -70,6 +70,8 @@ export default {
         title: "Спрощення складних інтерфейсів",
         description: "Працював із CRM, дашбордами та корпоративними інструментами — завжди прагнув зменшити когнітивне навантаження й підвищити зручність через чітку структуру та ієрархію контенту.",
         style: "gradient-border",
+        ribbon: ["ПЕРЕМІЩУЙ", "ПРИХОВУЙ", "ГРУПУЙ", "ФОКУСУЙ", "ПОЄДНУЙ", "СПРОЩУЙ"],
+        ribbonDuration: 14,
         size: "large",
         image: "/images/c-img-four.svg",
         customClass: "sci-img md:row-span-2 min-h-[320px] md:min-h-auto"
