@@ -18,10 +18,10 @@ html[data-appearance='public'] {
     .theme-switch__option { flex-basis:26px;width:26px;height:30px; }
     .navbar-mobile-row .language-switch { padding:2px;gap:0; }
     .navbar-mobile-row .language-switch__current,.navbar-mobile-row .language-switch__option { padding:7px 6px; }
-    /* Keep the established centred logo and give the added control its own space. */
+    /* Keep the logo clear of the language and appearance controls. */
     .navbar-mobile-row .logo-wrapper { left:calc(50% - 24px); }
   }
-  @media(max-width:359px) { .navbar-mobile-row .logo-wrapper { left:calc(50% - 44px); } }
+  @media(max-width:359px) { .navbar-mobile-row .logo-wrapper { left:calc(50% - 52px); } }
   @media(prefers-reduced-motion:reduce) { .theme-switch__option { transition:none; } }
 }
 html[data-appearance='public'][data-theme='dark'] {
