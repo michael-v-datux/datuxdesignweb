@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" style="--accent:url(#accent);--tint:url(#soft)">
+<defs>
+<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#243f43"/><stop offset=".65" stop-color="#355859"/><stop offset="1" stop-color="#3c4c56"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#85c9b9"/><stop offset="1" stop-color="#dba4b5"/></linearGradient>
+<linearGradient id="soft" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#85c9b9" stop-opacity=".5"/><stop offset="1" stop-color="#dba4b5" stop-opacity=".65"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#85c9b9" stop-opacity=".2"/><stop offset=".6" stop-color="#dba4b5" stop-opacity=".1"/><stop offset="1" stop-color="#dba4b5" stop-opacity="0"/></radialGradient>
+<filter id="shade" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#060b17" flood-opacity=".32"/></filter>
+</defs>
+<ellipse cx="300" cy="203" rx="246" ry="175" fill="url(#glow)"/>
+<g fill="none" stroke="#a4c9c4" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#shade)"><rect x="165" y="75" width="250" height="230" rx="20" fill="url(#paper)"/><path d="M210 117h75M210 137h42"/><path d="M323 112h25v-25h25v25h25v25h-25v25h-25v-25h-25Z" fill="var(--accent)" stroke="none"/><circle cx="242" cy="203" r="23" fill="var(--tint)"/><path d="M202 271c0-49 80-49 80 0M306 204h73M306 226h49M306 248h73"/><circle cx="159" cy="154" r="17" fill="var(--accent)" stroke="none"/><path d="M120 216c0-46 62-46 62 0"/></g></svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380" viewBox="0 0 600 380" style="--accent:url(#accent);--tint:url(#soft)">
+<defs>
+<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#283e54"/><stop offset=".65" stop-color="#3b5069"/><stop offset="1" stop-color="#4a4355"/></linearGradient>
+<linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#83bced"/><stop offset="1" stop-color="#e4b985"/></linearGradient>
+<linearGradient id="soft" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#83bced" stop-opacity=".5"/><stop offset="1" stop-color="#e4b985" stop-opacity=".65"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#83bced" stop-opacity=".2"/><stop offset=".6" stop-color="#e4b985" stop-opacity=".1"/><stop offset="1" stop-color="#e4b985" stop-opacity="0"/></radialGradient>
+<filter id="shade" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#060b17" flood-opacity=".32"/></filter>
+</defs>
+<ellipse cx="300" cy="203" rx="246" ry="175" fill="url(#glow)"/>
+<g fill="none" stroke="#a8c1d9" stroke-opacity=".8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#shade)"><circle cx="398" cy="177" r="74" stroke-dasharray="4 9"/><path d="M347 122c65 42 65 84 0 121M449 122c-65 42-65 84 0 121M324 177h148" opacity=".5"/><rect x="110" y="106" width="178" height="182" rx="15" fill="url(#paper)" transform="rotate(-5 199 197)"/><circle cx="197" cy="157" r="26" fill="var(--tint)"/><path d="M153 229c0-49 88-49 88 0M151 257h94"/><path d="M286 271h96a30 30 0 0 0 30-30v-20m-13 12 13-13 13 13"/><circle cx="411" cy="105" r="9" fill="var(--accent)" stroke="none"/></g></svg>

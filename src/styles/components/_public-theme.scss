@@ -25,7 +25,7 @@ html[data-appearance='public'] {
   @media(prefers-reduced-motion:reduce) { .theme-switch__option { transition:none; } }
 }
 html[data-appearance='public'][data-theme='dark'] {
-  --page:#18191e;--panel:#222329;--raised:#292a32;--ink:#f0edf3;--muted:#b9b5c3;--line:#45434e;--accent:#c7b9ee;
+  --page:#18191e;--panel:#222329;--raised:#292a32;--ink:#e7e9f0;--muted:#b7c3d5;--line:#45434e;--accent:#c7b9ee;
   --pastel:linear-gradient(115deg,#674056 0%,#394d72 55%,#5a6038 100%);
   background:var(--page);
   body, .hero { background-color:var(--page);color:var(--ink); }
@@ -50,9 +50,9 @@ html[data-appearance='public'][data-theme='dark'] {
   footer { background:var(--panel);color:var(--muted); }
   .footer-legal__link,.footer-legal__cookies { color:var(--accent); }
   :is(a,button,input,textarea,select,summary):focus-visible { outline-color:var(--accent); }
-  .btn-primary { background:#ede8f1;color:#25232d;border-color:#ede8f1; }
-  .btn-primary:hover { background:#fff;color:#25232d; }
-  .btn-primary:active { background:#d8cee5; }
+  .btn-primary { background:linear-gradient(120deg,#a8c9ef,#c9b8e4 62%,#eed0bb);color:#222a3c;border-color:#d6d3ec66;box-shadow:inset 0 1px 2px #ffffff30,0 6px 18px #03091430; }
+  .btn-primary:hover { background:linear-gradient(120deg,#b9d6f7,#d6c6ee 62%,#f2d9c8);color:#222a3c; }
+  .btn-primary:active { background:linear-gradient(120deg,#96b8df,#b4a1d1 62%,#dab8a1); }
   .btn-secondary { background:#ffffff08;color:var(--ink);border-color:#ffffff30; }
   .btn-secondary:hover { background:#ffffff14; }
   input:not([type='checkbox']):not([type='radio']),textarea { background:var(--page);color:var(--ink);border-color:#706978; }
@@ -60,13 +60,21 @@ html[data-appearance='public'][data-theme='dark'] {
   input:autofill { box-shadow:inset 0 0 0 1000px var(--page);-webkit-text-fill-color:var(--ink); }
   .about > .absolute { background:var(--pastel) !important; }
   .about p { color:#e4deed; }
-  .about img[src='/icons/star-text.svg'] { opacity:.9; }
+  .about img[src='/icons/star-text.svg'] { content:url('/icons/star-text-dark.svg');opacity:1; }
   .key-strengths .bg-gradient-to-br,#form-wrapper,.not-found__card { background:var(--pastel);border-color:var(--line); }
   #form-wrapper { background:linear-gradient(135deg,#594257,#364b70 58%,#525a37); }
   .key-strengths img[src='/images/form.svg'] { content:url('/images/form-dark.svg'); }
   .key-strengths .bg-gradient-to-br p { color:#e4deed; }
   #form-wrapper :is(.contact-required-note,.contact-field-hint,.text-neutral-500,.text-gray-500) { color:#e4deed; }
-  .gradient-border-card { background:linear-gradient(135deg,#665581,#785363,#817548); }
+  .key-strengths { --strength-gradient:linear-gradient(125deg,#4d537b 0%,#79516c 54%,#69633b 100%); }
+  .key-strengths :is(.gradient-border-card,.ctc-img) { background-image:var(--strength-gradient); }
+  @media(min-width:768px) {
+    .key-strengths :is(.gradient-border-card,.ctc-img) {
+      background-size:var(--strength-field-width,100%) var(--strength-field-height,100%);
+      background-position:var(--strength-field-x,0px) var(--strength-field-y,0px);
+      background-repeat:no-repeat;
+    }
+  }
   .gradient-border-card .inner { background:var(--panel); }
   .key-strengths img[src='/images/c-img-three.svg'] { content:url('/images/c-img-three-dark.svg'); }
   .key-strengths img[src='/images/c-img-five.svg'] { content:url('/images/c-img-five-dark.svg'); }
@@ -75,9 +83,18 @@ html[data-appearance='public'][data-theme='dark'] {
   .career-snapshot :is(h3,h4) { color:var(--ink); }
   .career-snapshot :is(.career-snapshot__period,.career-snapshot__company,.career-snapshot__current),.career-snapshot__links a { color:var(--muted); }
   #selected-projects .project-card--editorial { background:var(--panel);border-color:var(--line);color:var(--ink); }
-  /* Only catalogue previews are toned down. The originals and case viewer are untouched. */
-  #selected-projects .project-card__art { filter:brightness(.78) saturate(.86);transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .25s ease; }
-  #selected-projects .project-card--editorial:is(:hover,:focus-visible) .project-card__art { filter:brightness(.93) saturate(.96); }
+  /* Curated illustrations have their own dark materials, with no image-wide filters. */
+  #selected-projects .project-card__art { filter:none; }
+  #selected-projects [data-card-profile='eptos'] .project-card__art { content:url('/images/project-cards/eptos-dark.svg'); }
+  #selected-projects [data-card-profile='search'] .project-card__art { content:url('/images/project-cards/search-dark.svg'); }
+  #selected-projects [data-card-profile='proximity'] .project-card__art { content:url('/images/project-cards/proximity-dark.svg'); }
+  #selected-projects [data-card-profile='materials'] .project-card__art { content:url('/images/project-cards/materials-dark.svg'); }
+  #selected-projects [data-card-profile='play'] .project-card__art { content:url('/images/project-cards/play-dark.svg'); }
+  #selected-projects [data-card-profile='danube'] .project-card__art { content:url('/images/project-cards/danube-dark.svg'); }
+  #selected-projects [data-card-profile='mcpk'] .project-card__art { content:url('/images/project-cards/mcpk-dark.svg'); }
+  #selected-projects [data-card-profile='it-rec'] .project-card__art { content:url('/images/project-cards/it-rec-dark.svg'); }
+  #selected-projects [data-card-profile='hartick'] .project-card__art { content:url('/images/project-cards/hartick-dark.svg'); }
+  #selected-projects [data-card-profile='enigma'] .project-card__art { content:url('/images/project-cards/enigma-dark.svg'); }
   #selected-projects .project-card--editorial:hover { border-color:#9c85bd; }
   #selected-projects .project-card--editorial :is(.project-card__name,.project-card__number) { color:var(--ink); }
   #selected-projects .project-card--editorial .project-card__reveal { color:var(--muted); }
@@ -89,14 +106,22 @@ html[data-appearance='public'][data-theme='dark'] {
   #form-error { background:#402630;border-color:#965064; }
   #success-modal { background:#222329ed;color:var(--ink);border-color:var(--line); }
   #success-modal .text-green-700 { color:#a0e9bc; }
-  #email-tooltip { background:var(--panel); }
+  #email-tooltip {
+    border:2px solid transparent;
+    background:linear-gradient(125deg,#394660,#49354e 55%,#414b44) padding-box,
+      linear-gradient(115deg,#89c8ef,#c89be5 48%,#ecc48d) border-box;
+    box-shadow:inset 0 1px 0 #ffffff14,0 12px 30px #03071255,0 0 24px #a593d21a;
+  }
+  #email-tooltip .tooltip-gradient-border { display:none; }
+  #email-tooltip :is(a,button) { background:#171e3044;border:1px solid #d5d9f52b; }
+  #email-tooltip :is(a,button):focus-visible { outline-color:#ecc48d; }
   .email-copy-feedback { color:var(--ink);background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(135deg,#9d7492,#7399c0,#b8aa76) border-box; }
   .mail-services-b { background:linear-gradient(135deg,#784d69,#496f9e 55%,#8a824c);border-color:#e4d7ed66; }
   #email-icon #lid path { fill:#343047;stroke:#fff4ff; }
   #email-icon #base path { stroke:#fff4ff; }
   /* The envelope and service logos are original artwork with their own light material. */
-  #email-tooltip #copy-email { background:#f0edf3; }
-  #email-tooltip :is(a,button):hover { background:#494454; }
+  #email-tooltip #copy-email { background:#d8e2f0; }
+  #email-tooltip :is(a,button):hover { background:#b8c6e433;border-color:#c5d5ef88; }
   #cookie-banner { background:#222329f2;color:var(--ink);border-color:var(--line); }
   #cookie-banner a { color:var(--accent); }
   .not-found__code,.not-found__heading { color:var(--ink); }
