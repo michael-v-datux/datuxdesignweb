@@ -27,6 +27,7 @@
 @use './components/admin-link';
 @use './components/back-to-top';
 @use './admin/admin';
+@use './components/public-theme';
 
 @tailwind base;
 @tailwind components;

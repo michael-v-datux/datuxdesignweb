@@ -1,0 +1,13 @@
+---
+const { lang = 'en' } = Astro.props;
+const uk = lang === 'uk';
+---
+<label class="theme-switch">
+  <span class="sr-only">{uk ? 'Колірна тема' : 'Color theme'}</span>
+  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg>
+  <select data-theme-select aria-label={uk ? 'Колірна тема' : 'Color theme'}>
+    <option value="system">{uk ? 'Як у системі' : 'System'}</option>
+    <option value="light">{uk ? 'Світла' : 'Light'}</option>
+    <option value="dark">{uk ? 'Темна' : 'Dark'}</option>
+  </select>
+</label>
