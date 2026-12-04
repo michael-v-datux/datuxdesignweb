@@ -43,6 +43,8 @@ html[data-appearance='public'][data-theme='dark'] {
   .key-strengths .bg-gradient-to-br,#form-wrapper,.not-found__card { background:var(--pastel);border-color:var(--line); }
   .gradient-border-card { background:linear-gradient(135deg,#665581,#785363,#817548); }
   .gradient-border-card .inner { background:var(--panel); }
+  .key-strengths img[src='/images/c-img-three.svg'] { content:url('/images/c-img-three-dark.svg'); }
+  .key-strengths img[src='/images/c-img-five.svg'] { content:url('/images/c-img-five-dark.svg'); }
   .key-strengths .ribbon-wrapper { background:linear-gradient(135deg,#65505b,#665839,#75623f); }
   .career-snapshot,.career-snapshot li { border-color:var(--line); }
   .career-snapshot :is(h3,h4) { color:var(--ink); }
@@ -80,9 +82,12 @@ html[data-appearance='public'][data-theme='dark'] {
   .case-hero__art > span { mix-blend-mode:screen; }
   .case-private-note { color:var(--muted);border-color:var(--line); }
 
+  body.bg-white { background-color:var(--page); }
+  .case-study {
+    --case-bg:#1c1b22;--case-panel:#27242f;--case-raised:#332c3d;--case-ink:#f0eaf8;--case-muted:#c0b7cb;--case-line:#51455f;--case-accent:#cbb3ef;
+  }
   /* Shared case colours. Media and existing intentionally dark case designs stay intact. */
   .case-study:not(.case-theme--dialogue):not(.case-theme--workbench) {
-    --case-bg:#1c1b22;--case-panel:#27242f;--case-raised:#332c3d;--case-ink:#f0eaf8;--case-muted:#c0b7cb;--case-line:#51455f;--case-accent:#cbb3ef;
     background:var(--case-bg);color:var(--case-ink);
     .case-section { --section-ink:var(--case-ink);--section-soft:var(--case-panel);--section-accent:var(--case-accent); }
     .case-section--accent-mint { --section-accent:#a3d8c6;--section-soft:#25372f; }
