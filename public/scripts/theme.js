@@ -11,11 +11,14 @@
     document.documentElement.classList.toggle('dark', dark);
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-    document.querySelectorAll('[data-theme-select]').forEach(select => { select.value = preference; });
+    document.querySelectorAll('[data-theme-choice]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.themeChoice === preference));
+    });
   }
-  document.addEventListener('change', event => {
-    if (!event.target.matches('[data-theme-select]')) return;
-    preference = valid(event.target.value);
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-theme-choice]');
+    if (!button) return;
+    preference = valid(button.dataset.themeChoice);
     try { localStorage.setItem(key, preference); } catch { /* Keep the choice for this visit. */ }
     apply();
   });

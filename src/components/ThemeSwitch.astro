@@ -1,13 +1,20 @@
 ---
 const { lang = 'en' } = Astro.props;
 const uk = lang === 'uk';
+const choices = [
+  { value: 'light', label: uk ? 'Світла тема' : 'Light theme', icon: 'sun' },
+  { value: 'system', label: uk ? 'Як у системі' : 'System theme', icon: 'system' },
+  { value: 'dark', label: uk ? 'Темна тема' : 'Dark theme', icon: 'moon' },
+];
 ---
-<label class="theme-switch">
-  <span class="sr-only">{uk ? 'Колірна тема' : 'Color theme'}</span>
-  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg>
-  <select data-theme-select aria-label={uk ? 'Колірна тема' : 'Color theme'}>
-    <option value="system">{uk ? 'Як у системі' : 'System'}</option>
-    <option value="light">{uk ? 'Світла' : 'Light'}</option>
-    <option value="dark">{uk ? 'Темна' : 'Dark'}</option>
-  </select>
-</label>
+<div class="theme-switch" role="group" aria-label={uk ? 'Колірна тема' : 'Color theme'}>
+  {choices.map(choice => (
+    <button type="button" class="theme-switch__option" data-theme-choice={choice.value} aria-label={choice.label} title={choice.label} aria-pressed={choice.value === 'system' ? 'true' : 'false'}>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        {choice.icon === 'sun' && <><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></>}
+        {choice.icon === 'system' && <><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></>}
+        {choice.icon === 'moon' && <path d="M20.5 13.2A8.5 8.5 0 0 1 10.8 3.5a8.5 8.5 0 1 0 9.7 9.7Z"/>}
+      </svg>
+    </button>
+  ))}
+</div>

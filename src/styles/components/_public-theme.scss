@@ -1,14 +1,26 @@
-/* Appearance is independent of case art direction. No geometry, typography or media filters. */
+/* Appearance is independent of case art direction. Page composition and source media are preserved. */
 html[data-appearance='public'] {
   .navbar-tools { display:flex;align-items:center;gap:10px; }
-  .theme-switch { position:relative;display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border:1px solid #e5e5e5;border-radius:50%;color:#555;background:transparent; }
-  .theme-switch select { position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0; }
-  .theme-switch:focus-within { outline:2px solid #8070b8;outline-offset:3px; }
-  .theme-switch option { background:#fff;color:#333; }
+  .theme-switch { display:inline-flex;align-items:center;flex:0 0 auto;gap:2px;padding:3px;border:1px solid #e5e5e5;border-radius:999px;background:#f4f3f5; }
+  .theme-switch__option { display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:transparent;color:#666;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s; }
+  .theme-switch__option:hover { background:#e9e5ee;color:#333; }
+  .theme-switch__option[aria-pressed='true'] { background:#333;color:#fff;box-shadow:0 1px 4px #0002; }
+  .theme-switch__option:focus-visible { outline:2px solid #8070b8;outline-offset:3px; }
+  @media(max-width:639px) {
+    .navbar-tools { gap:6px; }
+    .theme-switch { padding:2px;gap:1px; }
+    .theme-switch__option { flex-basis:26px;width:26px;height:30px; }
+    .navbar-mobile-row .language-switch { padding:2px;gap:0; }
+    .navbar-mobile-row .language-switch__current,.navbar-mobile-row .language-switch__option { padding:7px 6px; }
+    /* Keep the established centred logo and give the added control its own space. */
+    .navbar-mobile-row .logo-wrapper { left:calc(50% - 24px); }
+  }
+  @media(max-width:359px) { .navbar-mobile-row .logo-wrapper { left:calc(50% - 44px); } }
+  @media(prefers-reduced-motion:reduce) { .theme-switch__option { transition:none; } }
 }
 html[data-appearance='public'][data-theme='dark'] {
   --page:#18191e;--panel:#222329;--raised:#292a32;--ink:#f0edf3;--muted:#b9b5c3;--line:#45434e;--accent:#c7b9ee;
-  --pastel:linear-gradient(135deg,#39303a,#2e303c 58%,#323729);
+  --pastel:linear-gradient(115deg,#674056 0%,#394d72 55%,#5a6038 100%);
   background:var(--page);
   body, .hero { background-color:var(--page);color:var(--ink); }
   h1,h2,h3,h4,h5,h6,a { color:var(--ink); }
@@ -25,8 +37,10 @@ html[data-appearance='public'][data-theme='dark'] {
   .language-switch__current { color:var(--page);background:var(--ink); }
   .language-switch .language-switch__option { color:var(--muted); }
   .language-switch .language-switch__option:hover { background:var(--raised);color:var(--ink); }
-  .theme-switch { color:var(--ink);border-color:var(--line); }
-  .theme-switch option { color:var(--ink);background:var(--panel); }
+  .theme-switch { border-color:var(--line);background:var(--panel); }
+  .theme-switch__option { color:#b9b5c3;background:transparent; }
+  .theme-switch__option:hover { background:#3c3746;color:var(--ink); }
+  .theme-switch__option[aria-pressed='true'] { background:#ede8f1;color:#25232d; }
   footer { background:var(--panel);color:var(--muted); }
   .footer-legal__link,.footer-legal__cookies { color:var(--accent); }
   :is(a,button,input,textarea,select,summary):focus-visible { outline-color:var(--accent); }
@@ -39,8 +53,13 @@ html[data-appearance='public'][data-theme='dark'] {
   input::placeholder,textarea::placeholder { color:#b6afc0;opacity:1; }
   input:autofill { box-shadow:inset 0 0 0 1000px var(--page);-webkit-text-fill-color:var(--ink); }
   .about > .absolute { background:var(--pastel) !important; }
+  .about p { color:#e4deed; }
   .about img[src='/icons/star-text.svg'] { opacity:.9; }
   .key-strengths .bg-gradient-to-br,#form-wrapper,.not-found__card { background:var(--pastel);border-color:var(--line); }
+  #form-wrapper { background:linear-gradient(135deg,#594257,#364b70 58%,#525a37); }
+  .key-strengths img[src='/images/form.svg'] { content:url('/images/form-dark.svg'); }
+  .key-strengths .bg-gradient-to-br p { color:#e4deed; }
+  #form-wrapper :is(.contact-required-note,.contact-field-hint,.text-neutral-500,.text-gray-500) { color:#e4deed; }
   .gradient-border-card { background:linear-gradient(135deg,#665581,#785363,#817548); }
   .gradient-border-card .inner { background:var(--panel); }
   .key-strengths img[src='/images/c-img-three.svg'] { content:url('/images/c-img-three-dark.svg'); }
@@ -50,6 +69,9 @@ html[data-appearance='public'][data-theme='dark'] {
   .career-snapshot :is(h3,h4) { color:var(--ink); }
   .career-snapshot :is(.career-snapshot__period,.career-snapshot__company,.career-snapshot__current),.career-snapshot__links a { color:var(--muted); }
   #selected-projects .project-card--editorial { background:var(--panel);border-color:var(--line);color:var(--ink); }
+  /* Only catalogue previews are toned down. The originals and case viewer are untouched. */
+  #selected-projects .project-card__art { filter:brightness(.78) saturate(.86);transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .25s ease; }
+  #selected-projects .project-card--editorial:is(:hover,:focus-visible) .project-card__art { filter:brightness(.93) saturate(.96); }
   #selected-projects .project-card--editorial:hover { border-color:#9c85bd; }
   #selected-projects .project-card--editorial :is(.project-card__name,.project-card__number) { color:var(--ink); }
   #selected-projects .project-card--editorial .project-card__reveal { color:var(--muted); }
@@ -63,14 +85,16 @@ html[data-appearance='public'][data-theme='dark'] {
   #success-modal .text-green-700 { color:#a0e9bc; }
   #email-tooltip { background:var(--panel); }
   .email-copy-feedback { color:var(--ink);background:linear-gradient(var(--panel),var(--panel)) padding-box,linear-gradient(135deg,#9d7492,#7399c0,#b8aa76) border-box; }
-  .mail-services-b { background:var(--pastel); }
+  .mail-services-b { background:linear-gradient(135deg,#784d69,#496f9e 55%,#8a824c);border-color:#e4d7ed66; }
+  #email-icon #lid path { fill:#343047;stroke:#fff4ff; }
+  #email-icon #base path { stroke:#fff4ff; }
   /* The envelope and service logos are original artwork with their own light material. */
   #email-tooltip #copy-email { background:#f0edf3; }
   #email-tooltip :is(a,button):hover { background:#494454; }
   #cookie-banner { background:#222329f2;color:var(--ink);border-color:var(--line); }
   #cookie-banner a { color:var(--accent); }
   .not-found__code,.not-found__heading { color:var(--ink); }
-  .not-found__description { color:var(--muted); }
+  .not-found__description { color:#e4deed; }
   .case-access-intro h1 { color:var(--ink); }
   .case-access-intro :is(.case-access-intro__label,.case-access-intro__summary),.case-access-help p { color:var(--muted); }
   #project-password-container { color:var(--ink); }
