@@ -128,7 +128,18 @@ html[data-appearance='public'][data-theme='dark'] {
   .not-found__description { color:#e4deed; }
   .case-access-intro h1 { color:var(--ink); }
   .case-access-intro :is(.case-access-intro__label,.case-access-intro__summary),.case-access-help p { color:var(--muted); }
-  #project-password-container { color:var(--ink); }
+  /* Access screens have their own surface, including already-dark case themes. */
+  #project-password-container {
+    --gate-bg:var(--case-bg,var(--page));
+    --gate-panel:var(--case-panel,var(--panel));
+    background:var(--gate-bg);color:var(--ink);
+  }
+  .case-theme--workbench #project-password-container { --gate-bg:#111b2b;--gate-panel:#1a293e; }
+  .case-theme--dialogue #project-password-container { --gate-bg:#0e101b;--gate-panel:#191c2c; }
+  #project-password-container input[name='password'] { background:var(--gate-panel);color:var(--ink); }
+  #project-password-container #terms-block { background:var(--gate-panel);box-shadow:inset 0 0 0 1px var(--line); }
+  #project-password-container .case-private-note { background:var(--gate-panel);border-color:var(--line); }
+  #project-password-container .btn-secondary { background:var(--gate-panel);border-color:var(--line); }
   #project-password-container :is(h1,h2,h3,label) { color:var(--ink); }
   #project-password-container :is(p,.text-gray-600) { color:var(--muted); }
   #project-password-container .text-red-500 { color:#ffb4c2; }
