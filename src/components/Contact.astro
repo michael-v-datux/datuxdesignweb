@@ -152,3 +152,32 @@ const uk = Astro.params.lang === 'uk';
     observer.observe(contact);
   }
 </script>
+
+<style is:global>
+  /* Bundled with this component so interaction fixes receive a content-hashed URL. */
+  html[data-appearance='public'] #contacts #email-icon #lid {
+    transform-box:fill-box;transform-origin:50% 0;transition:transform .4s ease;
+  }
+  html[data-appearance='public'] #contacts #email-icon.opened #lid {
+    transform:rotateX(145deg);transform-origin:50% 0;
+  }
+  html[data-appearance='public'] #contacts #email-toggle:has(> button:focus-visible) #email-icon:not(.opened) #lid {
+    transform:rotateX(55deg);
+  }
+  html[data-appearance='public'] #contacts .contact-signal #email-toggle:has(> button:active) {
+    transform:translateY(0) scale(.96);box-shadow:inset 0 2px 6px #30203930,0 3px 8px #60407020;
+  }
+  @media(hover:hover) {
+    html[data-appearance='public'] #contacts #email-toggle:hover #email-icon:not(.opened) #lid { transform:rotateX(55deg); }
+  }
+  html[data-appearance='public'][data-theme='dark'] #contacts #email-tooltip a[title='Yahoo'] {
+    background:#e8def3;border-color:#cdb6e7;
+  }
+  html[data-appearance='public'][data-theme='dark'] #contacts #email-tooltip a[title='Yahoo']:hover,
+  html[data-appearance='public'][data-theme='dark'] #contacts #email-tooltip a[title='Yahoo']:focus-visible {
+    background:#f4eaff;border-color:#e3cdf5;
+  }
+  @media(prefers-reduced-motion:reduce) {
+    html[data-appearance='public'] #contacts #email-icon #lid { transition:none; }
+  }
+</style>
