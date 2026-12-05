@@ -1,0 +1,69 @@
+/* One shared access screen, independent of each case's reader composition. */
+html[data-appearance='public'] .case-study #project-password-container.case-access {
+  --access-bg:#f6f5f8;--access-panel:#fff;--access-ink:#302d38;--access-muted:#686471;
+  --access-line:#dfdbe6;--access-field:#faf9fc;--access-accent:#6c5293;--access-button:#453751;--access-button-text:#fff;
+  width:100%;max-width:none;min-height:75vh;margin:0;padding:clamp(40px,6vw,88px) 28px;
+  background:radial-gradient(ellipse at 12% 15%,#d6c6e51f,transparent 55%),var(--access-bg);
+  color:var(--access-ink);text-align:left;
+
+  &, * { box-sizing:border-box; }
+  .case-access__layout { display:grid;grid-template-columns:minmax(0,1.15fr) minmax(340px,420px);gap:28px clamp(48px,7vw,100px);max-width:1080px;margin:0 auto;align-items:start; }
+  .case-access__back { grid-column:1/-1;display:inline-flex;align-items:center;gap:10px;justify-self:start;min-height:36px;margin-bottom:12px;color:var(--access-muted);font-size:13px;text-decoration:none; }
+  .case-access__back:hover { color:var(--access-accent);text-decoration:underline;text-underline-offset:5px; }
+  .case-access__intro { min-width:0;padding-top:34px; }
+  .case-access__eyebrow { display:flex;align-items:center;gap:10px;margin:0 0 24px;color:var(--access-accent);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;line-height:1.6; }
+  .case-access__eyebrow span { flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:var(--access-accent); }
+  h1 { margin:0 0 26px;max-width:16ch;font-size:clamp(36px,4.4vw,60px);font-weight:600;line-height:1.12;letter-spacing:-.045em;color:var(--access-ink);overflow-wrap:anywhere;text-wrap:balance; }
+  h1 sup { position:relative;top:-.65em;margin-left:.1em;font-size:.35em;vertical-align:baseline;letter-spacing:0; }
+  .case-access__summary { max-width:49ch;margin:0;color:var(--access-muted);font-size:17px;font-weight:350;line-height:1.85; }
+  .case-access__note { max-width:54ch;margin:36px 0 0;padding:0 0 0 18px;border-left:2px solid var(--access-line);color:var(--access-muted);font-size:12px;line-height:1.85; }
+  .case-access__panel { position:relative;min-width:0;padding:30px;border:1px solid var(--access-line);border-radius:20px;background:var(--access-panel);box-shadow:0 16px 48px #27133608;overflow:hidden; }
+  .case-access__panel::before { content:'';position:absolute;top:0;left:28px;right:28px;height:2px;background:linear-gradient(90deg,#c77999,#b3a5db,#9dc5e6,#dbcf89); }
+  .case-access__lock { display:block;margin-bottom:18px;color:var(--access-accent); }
+  h2 { margin:0 0 8px;font-size:22px;font-weight:500;line-height:1.3;letter-spacing:-.025em;color:var(--access-ink); }
+  .case-access__panel-head p { margin:0 0 26px;font-size:12px;line-height:1.7;color:var(--access-muted); }
+  .project-pass-form { display:block;width:100%;margin:0; }
+  .case-access__field-label { display:block;margin-bottom:9px;color:var(--access-ink);font-size:12px;font-weight:500; }
+  .case-access__password { position:relative; }
+  input[name='password'] { display:block;width:100%;min-width:0;height:48px;margin:0;padding:12px 48px 12px 14px;border:1px solid var(--access-line);border-radius:8px;background:var(--access-field);box-shadow:none;font:inherit;font-size:14px;color:var(--access-ink); }
+  input[name='password']::placeholder { color:var(--access-muted);opacity:.85; }
+  input[aria-invalid='true'] { border-color:#c26477; }
+  .case-access__reveal { position:absolute;right:3px;top:3px;display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:6px;box-shadow:none;background:transparent;color:var(--access-muted);cursor:pointer; }
+  .case-access__reveal:hover { background:var(--access-line);color:var(--access-ink); }
+  .case-access__reveal svg { color:inherit; }
+  .case-access__eye-slash { display:none; }
+  .case-access__reveal[aria-pressed='true'] .case-access__eye-slash { display:block; }
+  .case-access__terms { margin:20px 0 22px; }
+  .case-access__terms p { margin:0 0 16px;color:var(--access-muted);font-size:11px;line-height:1.75; }
+  .case-access__consent { display:flex;align-items:start;gap:10px;color:var(--access-ink);font-size:12px;line-height:1.65;cursor:pointer; }
+  .case-access__consent input { flex:0 0 17px;width:17px;height:17px;margin:2px 0 0;accent-color:var(--access-accent);cursor:pointer; }
+  .case-access__button { display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:46px;padding:12px 16px;border:1px solid transparent;border-radius:8px;font:inherit;font-size:13px;font-weight:500;line-height:1.5;text-align:center;text-decoration:none;cursor:pointer;transition:background .18s,border-color .18s,transform .18s; }
+  .case-access__button span { font-size:18px;line-height:1; }
+  .case-access__button--primary { background:var(--access-button);color:var(--access-button-text);box-shadow:0 4px 12px #30203912; }
+  .case-access__button--primary:hover { background:var(--access-accent);transform:translateY(-1px); }
+  .case-access__button--request { border-color:var(--access-accent);background:transparent;color:var(--access-accent); }
+  .case-access__button--request:hover { background:var(--access-field);transform:translateY(-1px); }
+  .case-access__request { margin-top:26px;padding-top:24px;border-top:1px solid var(--access-line); }
+  .case-access__request h3 { margin:0 0 8px;font-size:13px;line-height:1.5;font-weight:500;color:var(--access-ink); }
+  .case-access__request p { margin:0 0 18px;color:var(--access-muted);font-size:12px;line-height:1.75; }
+  .case-access__error { margin:10px 0 0;color:#ba405f;font-size:12px;line-height:1.6; }
+  :is(a,button,input):focus-visible { outline:2px solid var(--access-accent);outline-offset:4px; }
+  @media(max-width:820px) {
+    padding:32px 24px 48px;
+    .case-access__layout { grid-template-columns:minmax(0,1fr);max-width:560px;gap:28px; }
+    .case-access__back { margin:0; }
+    .case-access__intro { padding:0; }
+    .case-access__eyebrow { margin-bottom:16px; }
+    h1 { font-size:clamp(34px,7vw,48px);margin-bottom:20px; }
+    .case-access__summary { font-size:15px;line-height:1.8; }
+    .case-access__note { margin-top:24px;font-size:11px; }
+  }
+  @media(max-width:420px) { padding:24px 18px 40px; .case-access__panel { padding:24px 20px; border-radius:16px; } }
+  @media(prefers-reduced-motion:reduce) { .case-access__button { transition:none;transform:none; } }
+}
+html[data-appearance='public'][data-theme='dark'] .case-study #project-password-container.case-access {
+  --access-bg:#18191e;--access-panel:#22232b;--access-ink:#e7e9f0;--access-muted:#b2b7c8;
+  --access-line:#3c3e4c;--access-field:#1b1c23;--access-accent:#c7b5e3;--access-button:#c7b5e3;--access-button-text:#252032;
+  .case-access__button--primary:hover { background:#dac9ef; }
+  .case-access__error { color:#ffb4c2; }
+}

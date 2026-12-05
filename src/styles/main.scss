@@ -28,6 +28,7 @@
 @use './components/back-to-top';
 @use './admin/admin';
 @use './components/public-theme';
+@use './components/case-access';
 
 @tailwind base;
 @tailwind components;

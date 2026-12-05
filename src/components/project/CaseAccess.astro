@@ -1,0 +1,80 @@
+---
+const { title, summary, isPrivate, lang, translations: t, pageUrl, errorMsg = '' } = Astro.props;
+const uk = lang === 'uk';
+const copy = uk ? {
+  label: 'Приватний перегляд портфоліо', heading: 'Переглянути кейс',
+  hint: 'Введіть пароль, який я надіслав вам для перегляду.', password: 'Пароль доступу',
+  need: 'Ще немає доступу?', show: 'Показати пароль', hide: 'Приховати пароль',
+  note: 'Цей кейс поширюється з обмеженим доступом, поки статус дозволу на публікацію матеріалів не уточнено. Будь ласка, не копіюйте, не публікуйте й не передавайте матеріали або пароль іншим.',
+  rights: 'Матеріали надані для приватного перегляду портфоліо. Права на продукти й пов’язані матеріали залишаються за відповідними власниками.',
+  accept: 'Розумію приватний характер цих матеріалів.',
+} : {
+  label: 'Private portfolio review', heading: 'View this case',
+  hint: 'Enter the password I shared with you to continue.', password: 'Access password',
+  need: 'Need access?', show: 'Show password', hide: 'Hide password',
+  note: 'This case is shared with restricted access while publication permissions are being clarified. Please do not copy, publish or redistribute the materials or share the access password.',
+  rights: 'Materials are provided for private portfolio review. Product and related material rights remain with their respective owners.',
+  accept: 'I understand these materials are shared privately.',
+};
+const subject = uk ? `Доступ до кейсу — ${title}` : `Portfolio access — ${title}`;
+const body = uk ? `Привіт, Михайле!\n\nХочу переглянути кейс ${title}:\n${pageUrl}\n\nКоротко про мене та мету перегляду:\n` : `Hi Michael,\n\nI would like to review ${title}:\n${pageUrl}\n\nA little about me and my interest in this work:\n`;
+---
+
+<div id="project-password-container" class="case-access">
+  <div class="case-access__layout">
+    <a class="case-access__back" href={`/${lang}/portfolio`}><span aria-hidden="true">←</span> {t.backButton}</a>
+    <div class="case-access__intro">
+      <p class="case-access__eyebrow"><span aria-hidden="true"></span>{copy.label}</p>
+      <h1>{title.endsWith('™') ? <>{title.slice(0, -1)}<sup>™</sup></> : title}</h1>
+      {summary && <p class="case-access__summary">{summary}</p>}
+      {isPrivate && <p class="case-access__note">{copy.note}</p>}
+    </div>
+    <section class="case-access__panel" aria-labelledby="case-access-heading">
+      <div class="case-access__panel-head">
+        <svg class="case-access__lock" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+        <h2 id="case-access-heading">{copy.heading}</h2>
+        <p>{copy.hint}</p>
+      </div>
+      <form method="POST" class="project-pass-form">
+        <label class="case-access__field-label" for="case-access-password">{copy.password}</label>
+        <div class="case-access__password">
+          <input id="case-access-password" type="password" name="password" autocomplete="current-password" placeholder={t.passwordPlaceholder} required aria-invalid={errorMsg ? 'true' : undefined} aria-describedby={errorMsg ? 'case-access-error' : undefined}/>
+          <button type="button" class="case-access__reveal" data-case-reveal aria-label={copy.show} data-show-label={copy.show} data-hide-label={copy.hide} aria-pressed="false" aria-controls="case-access-password">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="case-access__eye-slash" d="m4 3 16 18"/></svg>
+          </button>
+        </div>
+        {errorMsg && <p id="case-access-error" class="case-access__error" role="alert">{errorMsg}</p>}
+        <div class="case-access__terms">
+          <p>{isPrivate ? copy.rights : t.termsText}</p>
+          <label class="case-access__consent" for="accept-terms">
+            <input type="checkbox" id="accept-terms" required/>
+            <span>{isPrivate ? copy.accept : t.checkboxLabel}</span>
+          </label>
+        </div>
+        <button type="submit" class="case-access__button case-access__button--primary">{t.unlockButton}<span aria-hidden="true">→</span></button>
+      </form>
+      <div class="case-access__request">
+        <h3>{copy.need}</h3>
+        <p>{t.requestHint}</p>
+        <a class="case-access__button case-access__button--request" href={`mailto:michael.v@datux.design?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`}>{t.requestAccess}<span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  function initCaseAccess() {
+    const button = document.querySelector<HTMLButtonElement>('[data-case-reveal]');
+    const input = document.querySelector<HTMLInputElement>('#case-access-password');
+    if (!button || !input || button.dataset.bound) return;
+    button.dataset.bound = 'true';
+    button.addEventListener('click', () => {
+      const visible = input.type === 'password';
+      input.type = visible ? 'text' : 'password';
+      button.setAttribute('aria-pressed', String(visible));
+      button.setAttribute('aria-label', (visible ? button.dataset.hideLabel : button.dataset.showLabel) ?? '');
+    });
+  }
+  initCaseAccess();
+  document.addEventListener('astro:page-load', initCaseAccess);
+</script>
