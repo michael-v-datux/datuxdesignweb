@@ -29,6 +29,7 @@
 @use './admin/admin';
 @use './components/public-theme';
 @use './components/case-access';
+@use './components/public-interactions';
 
 @tailwind base;
 @tailwind components;
