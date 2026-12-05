@@ -63,10 +63,10 @@ const uk = Astro.params.lang === 'uk';
         </div>
 
         <input type="hidden" name="_subject" value="New message from portfolio site!" />
-        <div class="contact-submit-status"><p id="contact-validation-summary" class="contact-validation-summary" role="status" aria-live="polite" hidden>{translations.contact.validationSummary}</p></div>
+        <div class="contact-actions"><div class="contact-submit-status"><p id="contact-validation-summary" class="contact-validation-summary" role="status" aria-live="polite" hidden>{translations.contact.validationSummary}</p></div>
         <button type="submit" id="submit-btn" class="btn-primary py-2 px-4 rounded w-fit self-end opacity-50 cursor-not-allowed" aria-disabled="true">
             {translations.contact.send}
-        </button>
+        </button></div>
       </form>
 
 

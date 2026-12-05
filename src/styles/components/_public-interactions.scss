@@ -21,18 +21,21 @@ html[data-appearance='public'] {
   }
   /* Hint and error share a reserved row, so focus and validation never move the controls. */
   #contacts {
-    .contact-field { display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'label' 'control' 'feedback';grid-template-rows:auto auto minmax(36px,auto); }
+    .contact-field { display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'label' 'control' 'feedback';grid-template-rows:auto auto minmax(28px,auto); }
     .contact-field > label { grid-area:label;margin-bottom:8px; }
     .contact-field > :is(input,textarea,.contact-field-control) { grid-area:control;min-width:0; }
     .contact-field > :is(input,textarea),.contact-field-control input { font-size:16px; }
     .contact-field > textarea { display:block; }
-    .contact-field :is(.contact-field-hint,p[id$='-error']) { grid-area:feedback;display:block;margin:0;padding:7px 0 0;min-height:36px;font-size:12px;line-height:1.6;transition:opacity .18s; }
+    .contact-field :is(.contact-field-hint,p[id$='-error']) { grid-area:feedback;display:block;margin:0;padding:7px 0 0;min-height:28px;font-size:12px;line-height:1.6;transition:opacity .18s; }
     .contact-field .contact-field-hint { opacity:0;visibility:hidden; }
     .contact-field:focus-within:not(:has([aria-invalid='true'])) .contact-field-hint { opacity:1;visibility:visible; }
     .contact-field p[id$='-error'].hidden { display:block;opacity:0;visibility:hidden; }
     .contact-field p[id$='-error']:not(.hidden) { opacity:1;visibility:visible; }
     #contact-form { gap:8px; }
-    .contact-submit-status { min-height:40px; }
+    .contact-actions { display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;min-height:64px; }
+    .contact-submit-status { min-width:0; }
+    .contact-actions #submit-btn { align-self:center; }
+    .contact-actions .contact-validation-summary { font-size:11px; }
     #form-wrapper { border:1px solid #b5a7c440;box-shadow:0 16px 48px #30203909;padding:clamp(24px,3vw,36px); }
     #submit-btn { min-height:44px;min-width:116px; }
     .contact-connect { min-width:0;padding:16px 0; }
@@ -70,6 +73,10 @@ html[data-appearance='public'] {
     backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%);
     box-shadow:0 4px 20px #21132e06;
   }
+  /* A backdrop on the header itself would trap its fixed mobile-menu child. */
+  header#navbar { backdrop-filter:none;-webkit-backdrop-filter:none; }
+  header#navbar::before { content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;backdrop-filter:blur(22px) saturate(135%);-webkit-backdrop-filter:blur(22px) saturate(135%); }
+  @media(max-width:639px) { header#navbar > .container { z-index:1300; } }
   :is(header#navbar,#sticky-navbar) .main-nav { gap:3px;padding:3px;background:var(--nav-well);border:1px solid var(--nav-edge);border-radius:999px;align-items:center; }
   :is(header#navbar,#sticky-navbar) .main-nav .nav-link { margin:0;padding:8px 14px;font-size:16px;line-height:1.4;border-radius:999px;color:var(--interaction-ink);transition:background .2s,color .2s; }
   :is(header#navbar,#sticky-navbar) .main-nav .nav-link:hover { background:var(--nav-selected)!important;-webkit-text-fill-color:currentColor!important;background-clip:border-box!important; }
@@ -83,6 +90,7 @@ html[data-appearance='public'] {
     input[type='checkbox'],input[type='checkbox']::before { animation:none!important;transition:none!important; }
     #contacts :is(.contact-signal__orbit,.contact-signal__spark,#email-toggle,.contact-field-hint,p[id$='-error']) { animation:none!important;transition:none!important; }
     :is(header#navbar,#sticky-navbar) .main-nav .nav-link { transition:none; }
+    #mobile-menu,#mobile-menu a { transition:none; }
   }
   @media(forced-colors:active) { input[type='checkbox'] { appearance:auto;-webkit-appearance:auto;animation:none; } input[type='checkbox']::before { content:none; } }
   @supports not (backdrop-filter:blur(1px)) { --nav-glass:#fff; }
