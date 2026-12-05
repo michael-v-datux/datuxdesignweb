@@ -57,6 +57,7 @@ html[data-appearance='public'] .case-study #project-password-container.case-acce
     h1 { font-size:clamp(34px,7vw,48px);margin-bottom:20px; }
     .case-access__summary { font-size:15px;line-height:1.8; }
     .case-access__note { margin-top:24px;font-size:11px; }
+    input[name='password'] { font-size:16px; }
   }
   @media(max-width:420px) { padding:24px 18px 40px; .case-access__panel { padding:24px 20px; border-radius:16px; } }
   @media(prefers-reduced-motion:reduce) { .case-access__button { transition:none;transform:none; } }
@@ -64,6 +65,7 @@ html[data-appearance='public'] .case-study #project-password-container.case-acce
 html[data-appearance='public'][data-theme='dark'] .case-study #project-password-container.case-access {
   --access-bg:#18191e;--access-panel:#22232b;--access-ink:#e7e9f0;--access-muted:#b2b7c8;
   --access-line:#3c3e4c;--access-field:#1b1c23;--access-accent:#c7b5e3;--access-button:#c7b5e3;--access-button-text:#252032;
+  background:radial-gradient(ellipse at 12% 15%,#d6c6e51f,transparent 55%),var(--access-bg);
   .case-access__button--primary:hover { background:#dac9ef; }
   .case-access__error { color:#ffb4c2; }
 }
