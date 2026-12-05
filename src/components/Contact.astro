@@ -90,7 +90,10 @@ const uk = Astro.params.lang === 'uk';
 
     <!-- A conversation, with the original email-service chooser at its centre. -->
     <div class="contact-connect flex flex-col items-center justify-center text-center relative min-h-[220px]">
-      <p class="contact-invitation">{uk ? 'Хороші продукти починаються' : 'Good products start'}<br/><em>{uk ? 'з розмови.' : 'with a conversation.'}</em></p>
+      <p class="contact-invitation">{uk ? 'Шукаєте дизайнера?' : 'Looking for a designer?'}<br/><em>{uk ? 'Поговорімо.' : 'Let’s talk.'}</em></p>
+      <h3 class="email-service-title font-semibold">{translations.contact.emailTitle}</h3>
+      <a class="contact-direct-email" href="mailto:michael.v@datux.design">michael.v@datux.design</a>
+      <p class="email-service-sub font-light">{translations.contact.emailTitleSub}</p>
       <div class="contact-signal">
         <div class="contact-signal__field" aria-hidden="true">
           <span class="contact-signal__orbit contact-signal__orbit--one"></span>
@@ -136,9 +139,6 @@ const uk = Astro.params.lang === 'uk';
         </div>
       </div>
       </div>
-      <h3 class="email-service-title font-semibold">{translations.contact.emailTitle}</h3>
-      <a class="contact-direct-email" href="mailto:michael.v@datux.design">michael.v@datux.design</a>
-      <p class="email-service-sub font-light">{translations.contact.emailTitleSub}</p>
     </div>
   </div>
 </section>
